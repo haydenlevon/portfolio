@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>hayden muffoletto - portfolio</title>
+  <style>
+    /* Reset and General Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: sans-serif;
+    }
+
+    body {
+      background-color: #fff;
+      color: #333;
+      display: flex;      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh; /* Ensure full height */
+      overflow: hidden; /* Hide overflow to contain animation */
+    }
+
+    /* Animated Background */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 200%;
+      height: 200%;      background: linear-gradient(-45deg, #f06, #3cf, #6f0, #f6c);
+      background-size: 400% 400%;
+      animation: bg-animation 15s infinite alternate;
+      z-index: -1;
+      opacity: 0.3; /* Adjust opacity to make it subtle */
+    }
+
+    @keyframes bg-animation {
+      0% {
+        background-position: 0% 50%;
+      }
+      100% {
+        background-position: 100% 50%;
+      }
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      text-transform: lowercase; /* Ensure lowercase */
+    }
+
+    .tagline {
+      font-style: italic;
+      text-transform: lowercase; /* Ensure lowercase */
+    }
+
+    /* Navigation */
+    .tab-nav {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .tab-nav button {
+      background: none;
+      border: none;
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 0.5rem 1rem;
+      text-transform: lowercase; /* Ensure lowercase */
+      transition: transform 0.3s ease; /* Smooth transition */
+    }
+
+    .tab-nav button:hover {
+      transform: scale(1.2); /* Bounce effect */
+    }
+
+    .tab-content {
+      display: none;
+      max-width: 800px;
+      width: 100%;
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* Media Styling */
+    .media-item {
+      margin-bottom: 1rem;
+    }
+
+    .media-item img,
+    .media-item audio {
+      max-width: 100%;
+      margin-bottom: 0.5rem;
+    }
+
+    .media-item figcaption {
+      font-style: italic;
+      font-size: 0.8rem;
+    }
+
+    /* Contact */
+    .contact {
+      margin-top: 2rem;
+      text-align: center;
+    }
+
+    .contact a {
+      color: #333;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>hayden muffoletto</h1>    <p class="tagline">building ideas into moments.</p>
+  </header>
+
+  <nav class="tab-nav">
+    <button id="mediaBtn" class="active">media</button>
+    <button id="musicBtn">music</button>
+    <button id="blogBtn">blog</button>
+  </nav>
+
+  <section id="mediaContent" class="tab-content active">
+    <h2>media</h2>
+    <figure class="media-item">
+      <img src="your-image.jpg" alt="Image Description">
+      <figcaption>Image caption goes here.</figcaption>
+    </figure>
+  </section>
+
+  <section id="musicContent" class="tab-content">
+    <h2>music</h2>
+    <figure class="media-item">
+      <audio controls>
+        <source src="your-track.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+      </audio>
+      <figcaption>Track title and description.</figcaption>
+    </figure>
+  </section>
+
+  <section id="blogContent" class="tab-content">
+    <h2>blog</h2>
+    <p>Blog posts will appear here.</p>
+    <!-- Blog post list or content here -->
+  </section>
+
+  <div class="contact">
+    <p>Contact: <a href="mailto:hayden@riseup.net">hayden@riseup.net</a></p>
+  </div>
+
+  <script>
+    const mediaBtn = document.getElementById('mediaBtn');
+    const musicBtn = document.getElementById('musicBtn');
+    const blogBtn = document.getElementById('blogBtn');
+
+    const mediaContent = document.getElementById('mediaContent');
+    const musicContent = document.getElementById('musicContent');
+    const blogContent = document.getElementById('blogContent');
+
+    function showTab(tab) {
+      [mediaBtn, musicBtn, blogBtn].forEach(btn => btn.classList.remove('active'));
+      [mediaContent, musicContent, blogContent].forEach(content => content.classList.remove('active'));
+
+      tab.btn.classList.add('active');
+      tab.content.classList.add('active');
+    }
+
+    mediaBtn.addEventListener('click', () => showTab({btn: mediaBtn, content: mediaContent}));
+    musicBtn.addEventListener('click', () => showTab({btn: musicBtn, content: musicContent}));
+    blogBtn.addEventListener('click', () => showTab({btn: blogBtn, content: blogContent}));
+  </script>
+</body>
+</html>```
+
+### Key Changes:
+
+*   **Email**: Added an email link in the contact section.
+*   **Media Embedding**:
+    *   Used the `figure` and `figcaption` elements for images/audio and captions.
+    *   Added basic styling for media items and captions.
+*   **Blog**:
+    *   The basic structure is set up.
+    *   *Dynamic Content*: To add/manage blog posts, you'll need a system to store and retrieve blog content.
+
+### Blog Options
+
+1.  **Static Site Generator**:
+    *   Tools like Jekyll, Hugo, or Next.js can build static HTML from Markdown or other formats.
+    *   You create content in separate files, and the generator builds your website.
+    *   *Pros*: Fast, secure, and easy to host.
+    *   *Cons*: Requires some familiarity with the tool and command-line usage.
+2.  **Flat-File CMS**:
+    *   CMSs like Grav or Pico store content in files rather than a database.
+    *   *Pros*: Simple to set up and use.
+    *   *Cons*: Limited functionality compared to database-driven CMSs.
+3.  **Full CMS**:
+    *   CMSs like WordPress, Drupal, or Joomla store content in a database.
+    *   *Pros*: Powerful, flexible, and feature-rich.
+    *   *Cons*: More complex to set up and maintain.
+4.  **Headless CMS**:
+    *   A backend CMS that provides content via an API.
+    *   *Pros*: Flexible, decoupled from the frontend.
+    *   *Cons*: Requires more technical knowledge.
+
+### Admin Panel
+
+*   To add an admin panel, you'll need server-side code and a database.
+*   Frameworks like Node.js with Express, Python with Flask/Django, or PHP with Laravel can help build this.
+*   The admin panel would allow you to write, edit, and publish blog posts, which are then stored in the database.
+
+With these updates, your site should have the requested features. The blog section is the most complex part, so choose the solution that best fits your comfort level and project requirements.
